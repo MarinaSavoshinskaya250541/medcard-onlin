@@ -1,0 +1,13 @@
+%%{init: {"theme": "base", "flowchart": {"curve": "linear"}, "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#000000", "primaryBorderColor": "#000000", "lineColor": "#000000", "secondaryColor": "#ffffff", "tertiaryColor": "#ffffff", "fontFamily": "Arial"}}}%%
+flowchart TD
+    Start(["Начало"]) --> OpenBooking["Открыть запись"]
+    OpenBooking --> SelectService["Выбрать услугу"]
+    SelectService --> Payment{"Тип услуги"}
+    Payment -->|ОМС| Free["Бесплатная запись"]
+    Payment -->|Платно| Paid["Показать стоимость"]
+    Free --> SelectSlot["Выбрать время"]
+    Paid --> SelectSlot
+    SelectSlot --> Confirm["Подтвердить запись"]
+    Confirm --> Save["Сохранить в базе"]
+    Save --> Show["Показать запись в кабинете"]
+    Show --> End(["Конец"])

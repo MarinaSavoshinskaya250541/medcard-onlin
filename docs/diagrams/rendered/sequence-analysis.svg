@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="920" viewBox="0 0 1500 920">
+  <defs><style>.bg{fill:#ffffff}.head{fill:#fff;stroke:#000000;stroke-width:2;rx:8}.life{stroke:#000000;stroke-width:2;stroke-dasharray:7 7}.msg{stroke:#000000;stroke-width:2;fill:none}.text{font-family:Arial,sans-serif;fill:#000000}.title{font-size:34px;font-weight:700}.label{font-size:15px}</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#000000"/></marker></defs>
+  <rect class="bg" width="1500" height="920"/><text x="60" y="70" class="text title">Sequence: вход и просмотр анализов</text>
+  <g class="text label">
+    <rect class="head" x="70" y="120" width="170" height="54"/><text x="120" y="153">Пациент</text>
+    <rect class="head" x="320" y="120" width="170" height="54"/><text x="360" y="153">Интерфейс</text>
+    <rect class="head" x="570" y="120" width="170" height="54"/><text x="610" y="153">Авторизация</text>
+    <rect class="head" x="820" y="120" width="170" height="54"/><text x="870" y="153">База</text>
+    <rect class="head" x="1070" y="120" width="170" height="54"/><text x="1115" y="153">Графики</text>
+    <rect class="head" x="1320" y="120" width="170" height="54"/><text x="1360" y="153">Статьи</text>
+  </g>
+  <path class="life" d="M155 174 L155 840"/><path class="life" d="M405 174 L405 840"/><path class="life" d="M655 174 L655 840"/><path class="life" d="M905 174 L905 840"/><path class="life" d="M1155 174 L1155 840"/><path class="life" d="M1405 174 L1405 840"/>
+  <g class="text label">
+    <path class="msg" marker-end="url(#arr)" d="M155 230 L405 230"/><text x="210" y="220">логин, пароль, код</text>
+    <path class="msg" marker-end="url(#arr)" d="M405 300 L655 300"/><text x="460" y="290">проверить данные</text>
+    <path class="msg" marker-end="url(#arr)" d="M655 370 L905 370"/><text x="705" y="360">получить пользователя</text>
+    <path class="msg" marker-end="url(#arr)" d="M905 430 L655 430"/><text x="715" y="420">профиль пациента</text>
+    <path class="msg" marker-end="url(#arr)" d="M655 490 L405 490"/><text x="475" y="480">доступ разрешён</text>
+    <path class="msg" marker-end="url(#arr)" d="M155 560 L405 560"/><text x="205" y="550">открыть анализы</text>
+    <path class="msg" marker-end="url(#arr)" d="M405 620 L905 620"/><text x="575" y="610">запрос показателей</text>
+    <path class="msg" marker-end="url(#arr)" d="M405 690 L1155 690"/><text x="690" y="680">построить график</text>
+    <path class="msg" marker-end="url(#arr)" d="M405 750 L1405 750"/><text x="780" y="740">подобрать статьи</text>
+    <path class="msg" marker-end="url(#arr)" d="M405 810 L155 810"/><text x="205" y="800">показать результат</text>
+  </g>
+</svg>

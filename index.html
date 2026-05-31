@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>МедКарта Онлайн</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="МедКарта Онлайн">
+        <span class="brand__mark">+</span>
+        <span>МедКарта Онлайн</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#articles">Статьи</a>
+        <a href="#booking">Запись</a>
+        <a href="#security">Безопасность</a>
+        <a href="#documentation">Документация</a>
+      </nav>
+      <button class="ghost-button" id="logoutButton" hidden>Выйти</button>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero__content">
+          <p class="eyebrow">Учебный проект медицинского сервиса</p>
+          <h1>Единая цифровая карта пациента и рабочее место врача</h1>
+          <p class="hero__lead">
+            Анализы, дневник здоровья, домашние приборы, рецепты, дистанционные назначения,
+            врачебные справочники, медицинские статьи и маршрутизация к старшим специалистам.
+          </p>
+          <div class="hero__actions">
+            <button class="primary-button" data-login-role="patient">Войти как пациент</button>
+            <button class="secondary-button" data-login-role="doctor">Войти как врач</button>
+            <button class="secondary-button" data-login-role="admin">Войти как администратор</button>
+          </div>
+        </div>
+        <aside class="login-panel" aria-labelledby="loginTitle">
+          <h2 id="loginTitle">Авторизация</h2>
+          <p id="loginHint">Демонстрационный вход показывает разные права доступа.</p>
+          <form id="loginForm">
+            <label>
+              Роль
+              <select id="roleSelect">
+                <option value="patient">Пациент</option>
+                <option value="doctor">Врач</option>
+                <option value="admin">Администратор</option>
+              </select>
+            </label>
+            <label>
+              Логин
+              <input id="loginInput" type="text" value="patient@example.ru" autocomplete="username" />
+            </label>
+            <label>
+              Пароль
+              <input id="passwordInput" type="password" value="demo1234" autocomplete="current-password" />
+            </label>
+            <label>
+              Код подтверждения
+              <input id="codeInput" type="text" value="0000" inputmode="numeric" />
+            </label>
+            <button class="primary-button primary-button--wide" type="submit">Войти</button>
+            <p class="form-note" id="formMessage">Для демо подходит любой заполненный логин, пароль и код.</p>
+          </form>
+        </aside>
+      </section>
+
+      <section class="quick-actions" aria-label="Основные разделы">
+        <button data-section="tests">Анализы</button>
+        <button data-section="diary">Дневник</button>
+        <button data-section="devices">Приборы</button>
+        <button data-section="orders">Назначения</button>
+        <button data-section="recipes">Рецепты</button>
+        <button data-section="articles">Статьи</button>
+        <button data-section="documentation">Документация</button>
+      </section>
+
+      <section class="dashboard" id="dashboard" hidden>
+        <div class="section-heading">
+          <p class="eyebrow" id="cabinetRole">Кабинет</p>
+          <h2 id="cabinetTitle">Добро пожаловать</h2>
+        </div>
+        <div class="workspace">
+          <aside class="sidebar" id="sidebar">
+            <button class="sidebar__item is-active" data-view="summary">Главная</button>
+            <button class="sidebar__item" data-view="tests">Анализы и риски</button>
+            <button class="sidebar__item" data-view="diary">Дневник пациента</button>
+            <button class="sidebar__item" data-view="devices">Домашние приборы</button>
+            <button class="sidebar__item" data-view="orders">Назначения</button>
+            <button class="sidebar__item" data-view="booking">Запись к врачу</button>
+            <button class="sidebar__item" data-view="visits">Посещения больниц</button>
+            <button class="sidebar__item" data-view="documents">Эпикризы и выписки</button>
+            <button class="sidebar__item" data-view="recipes">Рецепты и покупки</button>
+            <button class="sidebar__item" data-view="articles">Лента статей</button>
+            <button class="sidebar__item" data-view="documentation">Документация</button>
+          </aside>
+          <section class="workspace__content" id="workspaceContent"></section>
+        </div>
+      </section>
+
+      <section class="content-section content-section--muted" id="booking">
+        <div class="section-heading">
+          <p class="eyebrow">Единая запись</p>
+          <h2>Платные и бесплатные процедуры в разных учреждениях</h2>
+        </div>
+        <p class="section-text">
+          Пациент выбирает учреждение, услугу, врача и ближайшее свободное время.
+          Бесплатные услуги помечаются как ОМС, платные показывают стоимость.
+        </p>
+      </section>
+
+      <section class="content-section" id="articles">
+        <div class="section-heading">
+          <p class="eyebrow">Актуально по запросам пользователей</p>
+          <h2>Новостная лента и памятки</h2>
+        </div>
+        <div class="filter-row" aria-label="Фильтр статей">
+          <button class="filter-button is-active" data-topic="all">Все</button>
+          <button class="filter-button" data-topic="diet">Диета по анализам</button>
+          <button class="filter-button" data-topic="vitamins">Витамины и добавки</button>
+          <button class="filter-button" data-topic="heart">Сердце</button>
+          <button class="filter-button" data-topic="doctor">Для врачей</button>
+          <button class="filter-button" data-topic="pharma">Фармакология</button>
+        </div>
+        <div class="article-grid" id="articleGrid"></div>
+      </section>
+
+      <section class="content-section" id="security">
+        <div class="section-heading">
+          <p class="eyebrow">Безопасность</p>
+          <h2>Разделение доступа</h2>
+        </div>
+        <div class="security-grid">
+          <article>
+            <h3>Пациент</h3>
+            <p>Видит свои документы, дневник, приборы, рецепты, записи и рекомендации.</p>
+          </article>
+          <article>
+            <h3>Врач</h3>
+            <p>Открывает карту пациента, назначает анализы и препараты, ведёт дневник и отправляет карту старшему специалисту.</p>
+          </article>
+          <article>
+            <h3>Администратор</h3>
+            <p>Проверяет пользователей, учреждения, услуги, расписание и связь требований с диаграммами, мокапами и тестами.</p>
+          </article>
+          <article>
+            <h3>Учебное ограничение</h3>
+            <p>Рекомендации являются справочными. Решение о лечении принимает врач.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-section content-section--muted" id="documentation">
+        <div class="section-heading">
+          <p class="eyebrow">Лабораторные 2-6</p>
+          <h2>Требования, диаграммы, мокапы, реализация и тестирование связаны в одном проекте</h2>
+        </div>
+        <p class="section-text">
+          В кабинете доступен раздел документации: SRS, UML/Mermaid-диаграммы, SVG-мокапы экранов,
+          база данных, матрица трассировки и материалы проверки по лабораторной работе №6.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Учебный макет. Рекомендации, статьи, добавки и препараты не являются медицинским назначением.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

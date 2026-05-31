@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local backend runtime data
+backend/data/
+backend/*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Temporary generated files
+*.tmp
+*.tmp.docx
+~$*.docx
+lab1_pdf_extracted.txt
+docx_clean_text.txt
+docx_extracted_text.txt
+docx_headings_guess.txt
+
+# Other lab/source reference projects
+lab1-fractal-project/
+example-devwiki/
+
+# Unrelated generated materials
+spectral_analysis_20_slides.pptx
+spectral_analysis_20_slides_outline.md

@@ -1,0 +1,21 @@
+%%{init: {"theme": "base", "flowchart": {"curve": "linear"}, "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#000000", "primaryBorderColor": "#000000", "lineColor": "#000000", "secondaryColor": "#ffffff", "tertiaryColor": "#ffffff", "fontFamily": "Arial"}}}%%
+flowchart LR
+    Patient["Пациент"]
+    Doctor["Врач"]
+    Admin["Администратор"]
+    Patient --> Login["Авторизоваться"]
+    Patient --> ViewTests["Просмотреть анализы"]
+    Patient --> BuildCharts["Построить графики"]
+    Patient --> ReadArticles["Читать статьи по анализам"]
+    Patient --> Book["Записаться на процедуру"]
+    Patient --> ViewVisits["Просмотреть посещения больниц"]
+    Patient --> ViewEpicrisis["Просмотреть эпикризы и выписки"]
+    Patient --> ViewRecipes["Просмотреть рецепты"]
+    Doctor --> Login
+    Doctor --> SearchPatient["Найти пациента"]
+    Doctor --> OpenCard["Открыть карту пациента"]
+    Doctor --> AddEpicrisis["Добавить эпикриз"]
+    Doctor --> AddPrescription["Выписать рецепт"]
+    Admin --> Login
+    Admin --> ManageUsers["Управлять пользователями"]
+    Admin --> ManageServices["Управлять услугами"]

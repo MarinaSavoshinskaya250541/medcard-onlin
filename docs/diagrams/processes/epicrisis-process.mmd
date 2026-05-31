@@ -1,0 +1,13 @@
+%%{init: {"theme": "base", "flowchart": {"curve": "linear"}, "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#000000", "primaryBorderColor": "#000000", "lineColor": "#000000", "secondaryColor": "#ffffff", "tertiaryColor": "#ffffff", "fontFamily": "Arial"}}}%%
+flowchart TD
+    Start(["Начало"]) --> DoctorLogin["Врач входит в систему"]
+    DoctorLogin --> OpenCard["Открывает карту пациента"]
+    OpenCard --> CreateDocument["Создаёт эпикриз"]
+    CreateDocument --> FillFields["Заполняет диагноз, жалобы, обследования, лечение"]
+    FillFields --> Validate{"Документ заполнен?"}
+    Validate -->|Нет| Edit["Исправить данные"]
+    Edit --> FillFields
+    Validate -->|Да| Sign["Подписать документ"]
+    Sign --> Save["Сохранить в базе"]
+    Save --> PatientVisible["Показать пациенту в кабинете"]
+    PatientVisible --> End(["Конец"])

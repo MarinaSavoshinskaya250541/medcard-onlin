@@ -1,0 +1,11 @@
+%%{init: {"theme": "base", "flowchart": {"curve": "linear"}, "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#000000", "primaryBorderColor": "#000000", "lineColor": "#000000", "secondaryColor": "#ffffff", "tertiaryColor": "#ffffff", "fontFamily": "Arial"}}}%%
+flowchart TD
+  A["Пациент выбирает показатель анализа"] --> B["Система сравнивает значение с референсом"]
+  B --> C{"Есть отклонение?"}
+  C -->|Нет| D["Показывает статус: в референсе"]
+  C -->|Да| E["Подбирает статьи по тегам показателя"]
+  E --> F["Показывает памятку, питание и ограничения"]
+  F --> G["Открывает внешний справочный источник"]
+  F --> H["Напоминает: лечение назначает врач"]
+  D --> I["Пациент может открыть график динамики"]
+  H --> I

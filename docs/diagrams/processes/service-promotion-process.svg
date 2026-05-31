@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs><style>.bg{fill:#ffffff}.node{fill:#fff;stroke:#000000;stroke-width:2;rx:10}.term{fill:#ffffff;stroke:#000000;stroke-width:2}.text{font-family:Arial,sans-serif;fill:#000000}.white{fill:#000000}.title{font-size:32px;font-weight:700}.label{font-size:16px}.line{stroke:#000000;stroke-width:2;fill:none}</style><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#000000"/></marker></defs>
+  <rect class="bg" width="1200" height="900"/><text x="50" y="62" class="text title">Процесс развития и продвижения сервиса</text>
+  <ellipse cx="600" cy="120" rx="76" ry="34" class="term"/><text x="575" y="126" class="white label">Начало</text>
+  <rect x="390" y="190" width="420" height="58" class="node"/><text x="455" y="226" class="text label">Собрать популярные запросы пациентов</text>
+  <rect x="390" y="300" width="420" height="58" class="node"/><text x="430" y="336" class="text label">Сгруппировать темы здоровья</text>
+  <rect x="390" y="410" width="420" height="58" class="node"/><text x="435" y="446" class="text label">Связать темы с анализами пациента</text>
+  <rect x="390" y="520" width="420" height="58" class="node"/><text x="445" y="556" class="text label">Показать статьи на главной странице</text>
+  <rect x="390" y="630" width="420" height="58" class="node"/><text x="440" y="666" class="text label">Предложить запись к врачу или процедуру</text>
+  <rect x="390" y="740" width="420" height="58" class="node"/><text x="450" y="776" class="text label">Обновить подборку по интересу</text>
+  <path class="line" marker-end="url(#arrow)" d="M600 154 L600 190"/><path class="line" marker-end="url(#arrow)" d="M600 248 L600 300"/><path class="line" marker-end="url(#arrow)" d="M600 358 L600 410"/><path class="line" marker-end="url(#arrow)" d="M600 468 L600 520"/><path class="line" marker-end="url(#arrow)" d="M600 578 L600 630"/><path class="line" marker-end="url(#arrow)" d="M600 688 L600 740"/>
+</svg>

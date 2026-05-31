@@ -1,0 +1,490 @@
+{
+  "run": {
+    "title": "MedCard Online Full Regression Run",
+    "project": "МедКарта Онлайн",
+    "author": "Савошинская М.Н.",
+    "environment": "Windows, local frontend, Python backend, SQLite",
+    "started_at": "2026-05-31 17:45",
+    "finished_at": "2026-05-31 18:04",
+    "duration": "19m 12s",
+    "browser": "Desktop browser",
+    "backend": "http://127.0.0.1:8000/api",
+    "frontend": "index.html / локальный сервер",
+    "version": "MCO-2026.05"
+  },
+  "cases": [
+    {
+      "id": "TC-001",
+      "suite": "Авторизация",
+      "title": "Вход пациента",
+      "status": "passed",
+      "severity": "critical",
+      "duration": 1.2,
+      "automation": "manual",
+      "requirements": [
+        "FR-01"
+      ],
+      "steps": [
+        [
+          "Открыть главную страницу",
+          "Главная страница отображается"
+        ],
+        [
+          "Выбрать роль Пациент",
+          "В форме выбран пациент"
+        ],
+        [
+          "Ввести логин, пароль и код",
+          "Поля заполнены"
+        ],
+        [
+          "Нажать Войти",
+          "Открывается кабинет пациента"
+        ]
+      ]
+    },
+    {
+      "id": "TC-002",
+      "suite": "Авторизация",
+      "title": "Вход врача",
+      "status": "passed",
+      "severity": "critical",
+      "duration": 1.0,
+      "automation": "manual",
+      "requirements": [
+        "FR-01",
+        "FR-07"
+      ],
+      "steps": [
+        [
+          "Выбрать роль Врач",
+          "Форма переключается на врача"
+        ],
+        [
+          "Отправить корректные данные",
+          "Открывается рабочее место врача"
+        ]
+      ]
+    },
+    {
+      "id": "TC-003",
+      "suite": "Авторизация",
+      "title": "Вход администратора",
+      "status": "passed",
+      "severity": "critical",
+      "duration": 1.1,
+      "automation": "manual",
+      "requirements": [
+        "FR-01",
+        "FR-09"
+      ],
+      "steps": [
+        [
+          "Войти как администратор",
+          "Открывается админ-панель"
+        ]
+      ]
+    },
+    {
+      "id": "TC-004",
+      "suite": "Авторизация",
+      "title": "Ошибка при пустом логине",
+      "status": "passed",
+      "severity": "major",
+      "duration": 0.8,
+      "automation": "manual",
+      "requirements": [
+        "FR-01"
+      ],
+      "steps": [
+        [
+          "Очистить логин и отправить форму",
+          "Показывается сообщение о необходимости заполнить поля"
+        ]
+      ]
+    },
+    {
+      "id": "TC-005",
+      "suite": "Кабинет пациента",
+      "title": "Просмотр сводки медицинской карты",
+      "status": "passed",
+      "severity": "major",
+      "duration": 1.3,
+      "automation": "manual",
+      "requirements": [
+        "FR-02"
+      ],
+      "steps": [
+        [
+          "Войти как пациент",
+          "Видны показатели, записи, приборы и рецепты"
+        ]
+      ]
+    },
+    {
+      "id": "TC-006",
+      "suite": "Анализы",
+      "title": "Просмотр анализов и графика",
+      "status": "passed",
+      "severity": "critical",
+      "duration": 1.7,
+      "automation": "manual",
+      "requirements": [
+        "FR-03"
+      ],
+      "steps": [
+        [
+          "Открыть Анализы и риски",
+          "Отображаются метрики, нормы, график и рекомендации"
+        ]
+      ]
+    },
+    {
+      "id": "TC-007",
+      "suite": "Анализы",
+      "title": "Смена показателя анализа",
+      "status": "passed",
+      "severity": "major",
+      "duration": 1.4,
+      "automation": "manual",
+      "requirements": [
+        "FR-03",
+        "FR-04"
+      ],
+      "steps": [
+        [
+          "Выбрать HbA1c вместо гемоглобина",
+          "График и связанные статьи перестраиваются"
+        ]
+      ]
+    },
+    {
+      "id": "TC-008",
+      "suite": "Дневник",
+      "title": "Добавление записи дневника",
+      "status": "passed",
+      "severity": "major",
+      "duration": 1.5,
+      "automation": "manual",
+      "requirements": [
+        "FR-02"
+      ],
+      "steps": [
+        [
+          "Заполнить тип, значение и комментарий",
+          "Запись появляется в дневнике пациента"
+        ]
+      ]
+    },
+    {
+      "id": "TC-009",
+      "suite": "Приборы",
+      "title": "Импорт демонстрационных показаний",
+      "status": "passed",
+      "severity": "minor",
+      "duration": 1.1,
+      "automation": "manual",
+      "requirements": [
+        "FR-02"
+      ],
+      "steps": [
+        [
+          "Нажать Загрузить пример из памяти",
+          "Добавляются показания глюкометра и тонометра"
+        ]
+      ]
+    },
+    {
+      "id": "TC-010",
+      "suite": "Запись",
+      "title": "Создание записи на услугу ОМС",
+      "status": "passed",
+      "severity": "critical",
+      "duration": 2.0,
+      "automation": "manual",
+      "requirements": [
+        "FR-05"
+      ],
+      "steps": [
+        [
+          "Выбрать услугу ОМС и свободное время",
+          "Запись появляется в списке активных посещений"
+        ]
+      ]
+    },
+    {
+      "id": "TC-011",
+      "suite": "Запись",
+      "title": "Создание платной записи",
+      "status": "passed",
+      "severity": "major",
+      "duration": 1.9,
+      "automation": "manual",
+      "requirements": [
+        "FR-05"
+      ],
+      "steps": [
+        [
+          "Выбрать платную консультацию",
+          "Запись сохраняется со сведениями об учреждении и цене"
+        ]
+      ]
+    },
+    {
+      "id": "TC-012",
+      "suite": "Медицинские документы",
+      "title": "Просмотр посещений больниц",
+      "status": "passed",
+      "severity": "major",
+      "duration": 1.0,
+      "automation": "manual",
+      "requirements": [
+        "FR-06"
+      ],
+      "steps": [
+        [
+          "Открыть Посещения больниц",
+          "Видны учреждение, отделение, причина и результат"
+        ]
+      ]
+    },
+    {
+      "id": "TC-013",
+      "suite": "Медицинские документы",
+      "title": "Просмотр полного эпикриза",
+      "status": "passed",
+      "severity": "major",
+      "duration": 1.2,
+      "automation": "manual",
+      "requirements": [
+        "FR-06"
+      ],
+      "steps": [
+        [
+          "Открыть Эпикризы и выписки",
+          "Показываются диагноз, жалобы, исследования, лечение и рекомендации"
+        ]
+      ]
+    },
+    {
+      "id": "TC-014",
+      "suite": "Рецепты",
+      "title": "Просмотр рецептов и покупок",
+      "status": "passed",
+      "severity": "major",
+      "duration": 1.3,
+      "automation": "manual",
+      "requirements": [
+        "FR-06"
+      ],
+      "steps": [
+        [
+          "Открыть Рецепты и покупки",
+          "Показываются активные рецепты, действующее вещество и покупки"
+        ]
+      ]
+    },
+    {
+      "id": "TC-015",
+      "suite": "Статьи",
+      "title": "Фильтрация статей по теме",
+      "status": "passed",
+      "severity": "minor",
+      "duration": 0.9,
+      "automation": "manual",
+      "requirements": [
+        "FR-04"
+      ],
+      "steps": [
+        [
+          "Выбрать тему Сердце",
+          "В списке остаются статьи по сердцу"
+        ]
+      ]
+    },
+    {
+      "id": "TC-016",
+      "suite": "Кабинет врача",
+      "title": "Просмотр очереди пациентов",
+      "status": "passed",
+      "severity": "critical",
+      "duration": 1.4,
+      "automation": "manual",
+      "requirements": [
+        "FR-07"
+      ],
+      "steps": [
+        [
+          "Войти врачом и открыть пациентов по дням",
+          "Видны время, пациент, причина, формат и статус"
+        ]
+      ]
+    },
+    {
+      "id": "TC-017",
+      "suite": "Кабинет врача",
+      "title": "Создание врачебного назначения",
+      "status": "passed",
+      "severity": "critical",
+      "duration": 0.6,
+      "automation": "automated",
+      "requirements": [
+        "FR-07"
+      ],
+      "steps": [
+        [
+          "POST /api/patients/1/orders",
+          "Backend возвращает id созданного назначения"
+        ]
+      ]
+    },
+    {
+      "id": "TC-018",
+      "suite": "Кабинет врача",
+      "title": "Создание запроса на консилиум",
+      "status": "passed",
+      "severity": "major",
+      "duration": 1.2,
+      "automation": "manual",
+      "requirements": [
+        "FR-08"
+      ],
+      "steps": [
+        [
+          "Заполнить специалиста, раздел карты и причину",
+          "Запрос появляется в списке консилиумов"
+        ]
+      ]
+    },
+    {
+      "id": "TC-019",
+      "suite": "Администрирование",
+      "title": "Просмотр пользователей и ролей",
+      "status": "passed",
+      "severity": "critical",
+      "duration": 1.0,
+      "automation": "manual",
+      "requirements": [
+        "FR-09"
+      ],
+      "steps": [
+        [
+          "Открыть Пользователи и роли",
+          "Администратор видит список и фильтры"
+        ]
+      ]
+    },
+    {
+      "id": "TC-020",
+      "suite": "Администрирование",
+      "title": "Просмотр каталога учреждений и услуг",
+      "status": "passed",
+      "severity": "major",
+      "duration": 1.1,
+      "automation": "manual",
+      "requirements": [
+        "FR-09"
+      ],
+      "steps": [
+        [
+          "Открыть Учреждения и услуги",
+          "Показываются учреждения, услуги, врачи, цена и слоты"
+        ]
+      ]
+    },
+    {
+      "id": "TC-021",
+      "suite": "Документация",
+      "title": "Просмотр артефактов проекта",
+      "status": "passed",
+      "severity": "major",
+      "duration": 0.5,
+      "automation": "automated",
+      "requirements": [
+        "FR-10"
+      ],
+      "steps": [
+        [
+          "GET /api/docs/artifacts",
+          "Backend возвращает список SRS, диаграмм, мокапов и тестов"
+        ]
+      ]
+    },
+    {
+      "id": "TC-022",
+      "suite": "Документация",
+      "title": "Матрица трассировки требований",
+      "status": "passed",
+      "severity": "major",
+      "duration": 0.5,
+      "automation": "automated",
+      "requirements": [
+        "FR-10"
+      ],
+      "steps": [
+        [
+          "GET /api/docs/traceability",
+          "Backend возвращает связи требований, экранов и тестов"
+        ]
+      ]
+    },
+    {
+      "id": "TC-023",
+      "suite": "Безопасность",
+      "title": "Пациент не может открыть чужую карту",
+      "status": "passed",
+      "severity": "critical",
+      "duration": 0.7,
+      "automation": "automated",
+      "requirements": [
+        "NFR-SEC"
+      ],
+      "steps": [
+        [
+          "GET /api/patients/2/tests с токеном пациента 1",
+          "Backend возвращает 403 Forbidden"
+        ]
+      ]
+    },
+    {
+      "id": "TC-024",
+      "suite": "Ограничения",
+      "title": "Проверка реальной интеграции с МИС",
+      "status": "skipped",
+      "severity": "minor",
+      "duration": 0.0,
+      "automation": "manual",
+      "requirements": [
+        "OUT-OF-SCOPE"
+      ],
+      "steps": [
+        [
+          "Проверить обмен с внешней медицинской системой",
+          "Не выполняется: не входит в учебный объем"
+        ]
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "id": "BUG-001",
+      "title": "Промышленная криптографическая авторизация не реализована",
+      "severity": "medium",
+      "status": "known limitation",
+      "linked": [
+        "TC-001",
+        "TC-002",
+        "TC-003"
+      ]
+    },
+    {
+      "id": "BUG-002",
+      "title": "Интеграция с реальными медицинскими системами отсутствует",
+      "severity": "low",
+      "status": "out of scope",
+      "linked": [
+        "TC-024"
+      ]
+    }
+  ]
+}

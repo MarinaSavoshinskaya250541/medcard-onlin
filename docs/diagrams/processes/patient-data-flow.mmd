@@ -1,0 +1,16 @@
+%%{init: {"theme": "base", "flowchart": {"curve": "linear"}, "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#000000", "primaryBorderColor": "#000000", "lineColor": "#000000", "secondaryColor": "#ffffff", "tertiaryColor": "#ffffff", "fontFamily": "Arial"}}}%%
+flowchart LR
+    Patient["Пациент"] --> UI["Личный кабинет"]
+    UI --> Auth["Проверка доступа"]
+    Auth --> DB["База данных"]
+    DB --> Tests["Анализы"]
+    DB --> Visits["Посещения"]
+    DB --> Epicrises["Эпикризы"]
+    DB --> Recipes["Рецепты"]
+    DB --> Appointments["Записи"]
+    Tests --> UI
+    Visits --> UI
+    Epicrises --> UI
+    Recipes --> UI
+    Appointments --> UI
+    UI --> Patient

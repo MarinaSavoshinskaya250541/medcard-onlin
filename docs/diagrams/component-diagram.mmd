@@ -1,0 +1,24 @@
+%%{init: {"theme": "base", "flowchart": {"curve": "linear"}, "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#000000", "primaryBorderColor": "#000000", "lineColor": "#000000", "secondaryColor": "#ffffff", "tertiaryColor": "#ffffff", "fontFamily": "Arial"}}}%%
+flowchart LR
+    UI["Веб-интерфейс"]
+    Auth["Авторизация"]
+    PatientModule["Модуль пациента"]
+    DoctorModule["Модуль врача"]
+    Booking["Онлайн-запись"]
+    Charts["Графики анализов"]
+    Documents["Документы"]
+    Articles["Статьи"]
+    DB["База данных"]
+    UI --> Auth
+    UI --> PatientModule
+    UI --> DoctorModule
+    PatientModule --> Booking
+    PatientModule --> Charts
+    PatientModule --> Documents
+    PatientModule --> Articles
+    DoctorModule --> Documents
+    Booking --> DB
+    Charts --> DB
+    Documents --> DB
+    Articles --> DB
+    Auth --> DB

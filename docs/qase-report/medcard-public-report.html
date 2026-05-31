@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>МедКарта Онлайн · Qase-like public report</title>
+  <style>
+    :root {
+      --bg: #f5f7fb; --surface: #fff; --line: #dbe2ea; --text: #111827; --muted: #657083;
+      --blue: #2563eb; --green: #16a34a; --red: #dc2626; --amber: #d97706; --purple: #7c3aed;
+      --shadow: 0 18px 44px rgba(15, 23, 42, .10);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 Arial, Helvetica, sans-serif; }
+    header { background: #0f172a; color: white; padding: 26px 36px; }
+    header .top { display:flex; justify-content:space-between; gap:24px; align-items:flex-start; }
+    h1 { margin: 8px 0 6px; font-size: 30px; }
+    h2 { margin: 0 0 16px; font-size: 20px; }
+    .logo { font-weight: 800; letter-spacing: .02em; color: #c7d2fe; }
+    .run-meta { display:grid; gap:4px; color:#cbd5e1; text-align:right; }
+    main { max-width: 1240px; margin: 0 auto; padding: 26px 28px 60px; }
+    .summary { display:grid; grid-template-columns: 290px 1fr; gap:20px; margin-top:-46px; align-items:stretch; }
+    .donut, .panel, .metric, .case, .filters { background:var(--surface); border:1px solid var(--line); border-radius:12px; box-shadow: var(--shadow); }
+    .donut { padding:22px; display:grid; place-items:center; text-align:center; }
+    .ring { width:160px; height:160px; border-radius:50%; background:conic-gradient(var(--green) 0 96%, var(--amber) 96% 100%); display:grid; place-items:center; }
+    .ring div { width:104px; height:104px; border-radius:50%; background:white; display:grid; place-items:center; }
+    .ring strong { font-size:28px; }
+    .metrics { display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap:14px; }
+    .metric { padding:18px; box-shadow:none; }
+    .metric span { display:block; color:var(--muted); font-size:12px; text-transform:uppercase; font-weight:700; }
+    .metric strong { display:block; margin-top:5px; font-size:28px; }
+    .metric small { color:var(--muted); }
+    .metric.good strong { color:var(--green); } .metric.bad strong { color:var(--red); } .metric.warn strong { color:var(--amber); }
+    .panel { margin-top:22px; padding:22px; box-shadow:none; }
+    .filters { margin-top:22px; padding:16px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; box-shadow:none; }
+    input, select { min-height:38px; border:1px solid var(--line); border-radius:8px; padding:8px 10px; background:white; }
+    input { flex:1; min-width:260px; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; }
+    .tab { border:1px solid var(--line); background:white; border-radius:999px; padding:8px 12px; cursor:pointer; font-weight:700; }
+    .tab.active { background:#eff6ff; color:var(--blue); border-color:#bfdbfe; }
+    .case { margin-top:12px; overflow:hidden; box-shadow:none; }
+    .case-head { width:100%; border:0; background:white; display:grid; grid-template-columns:100px 82px 1fr 250px; gap:12px; align-items:center; padding:14px 16px; text-align:left; cursor:pointer; }
+    .case-title { font-weight:700; }
+    .case-head small { color:var(--muted); text-align:right; }
+    .status { display:inline-flex; justify-content:center; border-radius:999px; padding:5px 8px; font-size:11px; font-weight:800; }
+    .status.passed { color:#166534; background:#dcfce7; }
+    .status.failed { color:#991b1b; background:#fee2e2; }
+    .status.skipped { color:#92400e; background:#fef3c7; }
+    .status.blocked { color:#581c87; background:#f3e8ff; }
+    .case-body { display:none; border-top:1px solid var(--line); padding:0 20px 18px 128px; }
+    .case.open .case-body { display:block; }
+    .case-body ol { margin: 12px 0 0; padding-left: 20px; }
+    .case-body li { margin:10px 0; }
+    .case-body li span { display:block; color:var(--muted); }
+    .reqs { margin-top:14px; display:flex; gap:8px; flex-wrap:wrap; }
+    .reqs em, .pill { font-style:normal; background:#eef2ff; color:#3730a3; padding:4px 8px; border-radius:999px; font-size:12px; font-weight:700; }
+    table { width:100%; border-collapse:collapse; }
+    th, td { border-bottom:1px solid var(--line); padding:10px; text-align:left; vertical-align:top; }
+    th { color:var(--muted); font-size:12px; text-transform:uppercase; }
+    .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap:18px; }
+    .env { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:10px; }
+    .env div { background:#f8fafc; border:1px solid var(--line); border-radius:8px; padding:10px; }
+    .env span { display:block; color:var(--muted); font-size:12px; }
+    footer { color:var(--muted); text-align:center; padding:28px; }
+    @media (max-width: 850px) {
+      header .top, .summary, .grid2 { display:block; }
+      .run-meta { text-align:left; margin-top:16px; }
+      .metrics { grid-template-columns: repeat(2, minmax(0,1fr)); margin-top:14px; }
+      .case-head { grid-template-columns: 1fr; }
+      .case-head small { text-align:left; }
+      .case-body { padding: 0 16px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <div>
+        <div class="logo">QASE-STYLE PUBLIC REPORT</div>
+        <h1>MedCard Online Full Regression Run</h1>
+        <div>МедКарта Онлайн · исполнитель Савошинская М.Н.</div>
+      </div>
+      <div class="run-meta">
+        <span>Version: MCO-2026.05</span>
+        <span>Started: 2026-05-31 17:45</span>
+        <span>Finished: 2026-05-31 18:04</span>
+        <span>Duration: 19m 12s</span>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="summary">
+      <div class="donut">
+        <div class="ring"><div><strong>96%</strong><span>passed</span></div></div>
+        <p>23 of 24 test cases passed</p>
+      </div>
+      <div class="metrics"><div class="metric "><span>Total</span><strong>24</strong><small>test cases</small></div><div class="metric good"><span>Passed</span><strong>23</strong><small>96%</small></div><div class="metric warn"><span>Skipped</span><strong>1</strong><small>out of scope</small></div><div class="metric bad"><span>Failed</span><strong>0</strong><small>no blockers</small></div><div class="metric "><span>Automated</span><strong>4</strong><small>backend smoke</small></div><div class="metric "><span>Duration</span><strong>26.4s</strong><small>case time</small></div></div>
+    </section>
+
+    <section class="panel">
+      <h2>Run Environment</h2>
+      <div class="env">
+        <div><span>Environment</span>Windows, local frontend, Python backend, SQLite</div>
+        <div><span>Frontend</span>index.html / локальный сервер</div>
+        <div><span>Backend</span>http://127.0.0.1:8000/api</div>
+        <div><span>Browser</span>Desktop browser</div>
+      </div>
+    </section>
+
+    <section class="filters">
+      <input id="search" placeholder="Search by ID or title">
+      <select id="suite"><option value="all">All suites</option><option value="Авторизация">Авторизация</option><option value="Администрирование">Администрирование</option><option value="Анализы">Анализы</option><option value="Безопасность">Безопасность</option><option value="Дневник">Дневник</option><option value="Документация">Документация</option><option value="Запись">Запись</option><option value="Кабинет врача">Кабинет врача</option><option value="Кабинет пациента">Кабинет пациента</option><option value="Медицинские документы">Медицинские документы</option><option value="Ограничения">Ограничения</option><option value="Приборы">Приборы</option><option value="Рецепты">Рецепты</option><option value="Статьи">Статьи</option></select>
+      <div class="tabs">
+        <button class="tab active" data-status="all">All</button>
+        <button class="tab" data-status="passed">Passed</button>
+        <button class="tab" data-status="failed">Failed</button>
+        <button class="tab" data-status="skipped">Skipped</button>
+      </div>
+    </section>
+
+    <section id="cases">
+            <article class="case" data-status="passed" data-suite="Авторизация" data-text="TC-001 Вход пациента">
+              <button class="case-head" type="button">
+                <span class="status passed">PASSED</span>
+                <strong>TC-001</strong>
+                <span class="case-title">Вход пациента</span>
+                <small>Авторизация · critical · 1.2s</small>
+              </button>
+              <div class="case-body">
+                <div class="reqs"><em>FR-01</em></div>
+                <ol><li><b>Открыть главную страницу</b><span>Главная страница отображается</span></li><li><b>Выбрать роль Пациент</b><span>В форме выбран пациент</span></li><li><b>Ввести логин, пароль и код</b><span>Поля заполнены</span></li><li><b>Нажать Войти</b><span>Открывается кабинет пациента</span></li></ol>
+              </div>
+            </article>
+            <article class="case" data-status="passed" data-suite="Авторизация" data-text="TC-002 Вход врача">
+              <button class="case-head" type="button">
+                <span class="status passed">PASSED</span>
+                <strong>TC-002</strong>
+                <span class="case-title">Вход врача</span>
+                <small>Авторизация · critical · 1.0s</small>
+              </button>
+              <div class="case-body">
+                <div class="reqs"><em>FR-01</em><em>FR-07</em></div>
+                <ol><li><b>Выбрать роль Врач</b><span>Форма переключается на врача</span></li><li><b>Отправить корректные данные</b><span>Открывается рабочее место врача</span></li></ol>
+              </div>
+            </article>
+            <article class="case" data-status="passed" data-suite="Авторизация" data-text="TC-003 Вход администратора">
+              <button class="case-head" type="button">
+                <span class="status passed">PASSED</span>
+                <strong>TC-003</strong>
+                <span class="case-title">Вход администратора</span>
+                <small>Авторизация · critical · 1.1s</small>
+              </button>
+              <div class="case-body">
+                <div class="reqs"><em>FR-01</em><em>FR-09</em></div>
+                <ol><li><b>Войти как администратор</b><span>Открывается админ-панель</span></li></ol>
+              </div>
+            </article>
+            <article class="case" data-status="passed" data-suite="Авторизация" data-text="TC-004 Ошибка при пустом логине">
+              <button class="case-head" type="button">
+                <span class="status passed">PASSED</span>
+                <strong>TC-004</strong>
+                <span class="case-title">Ошибка при пустом логине</span>
+                <small>Авторизация · major · 0.8s</small>
+              </button>
+              <div class="case-body">
+                <div class="reqs"><em>FR-01</em></div>
+                <ol><li><b>Очистить логин и отправить форму</b><span>Показывается сообщение о необходимости заполнить поля</span></li></ol>
+              </div>
+            </article>
+            <article class="case" data-status="passed" data-suite="Кабинет пациента" data-text="TC-005 Просмотр сводки медицинской карты">
+              <button class="case-head" type="button">
+                <span class="status passed">PASSED</span>
+                <strong>TC-005</strong>
+                <span class="case-title">Просмотр сводки медицинской карты</span>
+                <small>Кабинет пациента · major · 1.3s</small>
+              </button>
+              <div class="case-body">
+                <div class="reqs"><em>FR-02</em></div>
+                <ol><li><b>Войти как пациент</b><span>Видны показатели, записи, приборы и рецепты</span></li></ol>
+              </div>
+            </article>
+            <article class="case" data-status="passed" data-suite="Анализы" data-text="TC-006 Просмотр анализов и графика">
+              <button class="case-head" type="button">
+                <span class="status passed">PASSED</span>
+                <strong>TC-006</strong>
+                <span class="case-title">Просмотр анализов и графика</span>
+                <small>Анализы · critical · 1.7s</small>
+              </button>
+              <div class="case-body">
+                <div class="reqs"><em>FR-03</em></div>
+                <ol><li><b>Открыть Анализы и риски</b><span>Отображаются метрики, нормы, график и рекомендации</span></li></ol>
+              </div>
+            </article>
+            <article class="case" data-status="passed" data-suite="Анализы" data-text="TC-007 Смена показателя анализа">
+              <button class="case-head" type="button">
+                <span class="status passed">PASSED</span>
+                <strong>TC-007</strong>
+                <span class="case-title">Смена показателя анализа</span>
+                <small>Анализы · major · 1.4s</small>
+              </button>
+              <div class="case-body">
+                <div class="reqs"><em>FR-03</em><em>FR-04</em></div>
+                <ol><li><b>Выбрать HbA1c вместо гемоглобина</b><span>График и связанные статьи перестраиваются</span></li></ol>
+              </div>
+            </article>
+            <article class="case" data-status="passed" data-suite="Дневник" data-text="TC-008 Добавление записи дневника">
+              <button class="case-head" type="button">
+                <span class="status passed">PASSED</span>
+                <strong>TC-008</strong>
+                <span class="case-title">Добавление записи дневника</span>
+                <small>Дневник · major · 1.5s</small>
+              </button>
+              <div class="case-body">
+                <div class="reqs"><em>FR-02</em></div>
+                <ol><li><b>Заполнить тип, значение и комментарий</b><span>Запись появляется в дневнике пациента</span></li></ol>
+              </div>
+            </article>
+            <article class="case" data-status="passed" data-suite="Приборы" data-text="TC-009 Импорт демонстрационных показаний">
+              <button class="case-head" type="button">
+                <span class="status passed">PASSED</span>
+                <strong>TC-009</strong>
+                <span class="case-title">Импорт демонстрационных показаний</span>
+                <small>Приборы · minor · 1.1s</small>
+              </button>
+              <div class="case-body">
+                <div class="reqs"><em>FR-02</em></div>
+                <ol><li><b>Нажать Загрузить пример из памяти</b><span>Добавляются показания глюкометра и тонометра</span></li></ol>
+              </div>
+            </article>
+            <article class="case" data-status="passed" data-suite="Запись" data-text="TC-010 Создание записи на услугу ОМС">
+              <button class="case-head" type="button">
+                <span class="status passed">PASSED</span>
+                <strong>TC-010</strong>
+                <span class="case-title">Создание записи на услугу ОМС</span>
+                <small>Запись · critical · 2.0s</small>
+              </button>
+              <div class="case-body">
+                <div class="reqs"><em>FR-05</em></div>
+                <ol><li><b>Выбрать услугу ОМС и свободное время</b><span>Запись появляется в списке активных посещений</span></li></ol>
+              </div>
+            </article>
+            <article class="case" data-status="passed" data-suite="Запись" data-text="TC-011 Создание платной записи">
+              <button class="case-head" type="button">
+                <span class="status passed">PASSED</span>
+                <strong>TC-011</strong>
+                <span class="case-title">Создание платной записи</span>
+                <small>Запись · major · 1.9s</small>
+              </button>
+              <div class="case-body">
+                <div class="reqs"><em>FR-05</em></div>
+                <ol><li><b>Выбрать платную консультацию</b><span>Запись сохраняется со сведениями об учреждении и цене</span></li></ol>
+              </div>
+            </article>
+            <article class="case" data-status="passed" data-suite="Медицинские документы" data-text="TC-012 Просмотр посещений больниц">
+              <button class="case-head" type="button">
+                <span class="status passed">PASSED</span>
+                <strong>TC-012</strong>
+                <span class="case-title">Просмотр посещений больниц</span>
+                <small>Медицинские документы · major · 1.0s</small>
+              </button>
+              <div class="case-body">
+                <div class="reqs"><em>FR-06</em></div>
+                <ol><li><b>Открыть Посещения больниц</b><span>Видны учреждение, отделение, причина и результат</span></li></ol>
+              </div>
+            </article>
+            <article class="case" data-status="passed" data-suite="Медицинские документы" data-text="TC-013 Просмотр полного эпикриза">
+              <button class="case-head" type="button">
+                <span class="status passed">PASSED</span>
+                <strong>TC-013</strong>
+                <span class="case-title">Просмотр полного эпикриза</span>
+                <small>Медицинские документы · major · 1.2s</small>
+              </button>
+              <div class="case-body">
+                <div class="reqs"><em>FR-06</em></div>
+                <ol><li><b>Открыть Эпикризы и выписки</b><span>Показываются диагноз, жалобы, исследования, лечение и рекомендации</span></li></ol>
+              </div>
+            </article>
+            <article class="case" data-status="passed" data-suite="Рецепты" data-text="TC-014 Просмотр рецептов и покупок">
+              <button class="case-head" type="button">
+                <span class="status passed">PASSED</span>
+                <strong>TC-014</strong>
+                <span class="case-title">Просмотр рецептов и покупок</span>
+                <small>Рецепты · major · 1.3s</small>
+              </button>
+              <div class="case-body">
+                <div class="reqs"><em>FR-06</em></div>
+                <ol><li><b>Открыть Рецепты и покупки</b><span>Показываются активные рецепты, действующее вещество и покупки</span></li></ol>
+              </div>
+            </article>
+            <article class="case" data-status="passed" data-suite="Статьи" data-text="TC-015 Фильтрация статей по теме">
+              <button class="case-head" type="button">
+                <span class="status passed">PASSED</span>
+                <strong>TC-015</strong>
+                <span class="case-title">Фильтрация статей по теме</span>
+                <small>Статьи · minor · 0.9s</small>
+              </button>
+              <div class="case-body">
+                <div class="reqs"><em>FR-04</em></div>
+                <ol><li><b>Выбрать тему Сердце</b><span>В списке остаются статьи по сердцу</span></li></ol>
+              </div>
+            </article>
+            <article class="case" data-status="passed" data-suite="Кабинет врача" data-text="TC-016 Просмотр очереди пациентов">
+              <button class="case-head" type="button">
+                <span class="status passed">PASSED</span>
+                <strong>TC-016</strong>
+                <span class="case-title">Просмотр очереди пациентов</span>
+                <small>Кабинет врача · critical · 1.4s</small>
+              </button>
+              <div class="case-body">
+                <div class="reqs"><em>FR-07</em></div>
+                <ol><li><b>Войти врачом и открыть пациентов по дням</b><span>Видны время, пациент, причина, формат и статус</span></li></ol>
+              </div>
+            </article>
+            <article class="case" data-status="passed" data-suite="Кабинет врача" data-text="TC-017 Создание врачебного назначения">
+              <button class="case-head" type="button">
+                <span class="status passed">PASSED</span>
+                <strong>TC-017</strong>
+                <span class="case-title">Создание врачебного назначения</span>
+                <small>Кабинет врача · critical · 0.6s</small>
+              </button>
+              <div class="case-body">
+                <div class="reqs"><em>FR-07</em></div>
+                <ol><li><b>POST /api/patients/1/orders</b><span>Backend возвращает id созданного назначения</span></li></ol>
+              </div>
+            </article>
+            <article class="case" data-status="passed" data-suite="Кабинет врача" data-text="TC-018 Создание запроса на консилиум">
+              <button class="case-head" type="button">
+                <span class="status passed">PASSED</span>
+                <strong>TC-018</strong>
+                <span class="case-title">Создание запроса на консилиум</span>
+                <small>Кабинет врача · major · 1.2s</small>
+              </button>
+              <div class="case-body">
+                <div class="reqs"><em>FR-08</em></div>
+                <ol><li><b>Заполнить специалиста, раздел карты и причину</b><span>Запрос появляется в списке консилиумов</span></li></ol>
+              </div>
+            </article>
+            <article class="case" data-status="passed" data-suite="Администрирование" data-text="TC-019 Просмотр пользователей и ролей">
+              <button class="case-head" type="button">
+                <span class="status passed">PASSED</span>
+                <strong>TC-019</strong>
+                <span class="case-title">Просмотр пользователей и ролей</span>
+                <small>Администрирование · critical · 1.0s</small>
+              </button>
+              <div class="case-body">
+                <div class="reqs"><em>FR-09</em></div>
+                <ol><li><b>Открыть Пользователи и роли</b><span>Администратор видит список и фильтры</span></li></ol>
+              </div>
+            </article>
+            <article class="case" data-status="passed" data-suite="Администрирование" data-text="TC-020 Просмотр каталога учреждений и услуг">
+              <button class="case-head" type="button">
+                <span class="status passed">PASSED</span>
+                <strong>TC-020</strong>
+                <span class="case-title">Просмотр каталога учреждений и услуг</span>
+                <small>Администрирование · major · 1.1s</small>
+              </button>
+              <div class="case-body">
+                <div class="reqs"><em>FR-09</em></div>
+                <ol><li><b>Открыть Учреждения и услуги</b><span>Показываются учреждения, услуги, врачи, цена и слоты</span></li></ol>
+              </div>
+            </article>
+            <article class="case" data-status="passed" data-suite="Документация" data-text="TC-021 Просмотр артефактов проекта">
+              <button class="case-head" type="button">
+                <span class="status passed">PASSED</span>
+                <strong>TC-021</strong>
+                <span class="case-title">Просмотр артефактов проекта</span>
+                <small>Документация · major · 0.5s</small>
+              </button>
+              <div class="case-body">
+                <div class="reqs"><em>FR-10</em></div>
+                <ol><li><b>GET /api/docs/artifacts</b><span>Backend возвращает список SRS, диаграмм, мокапов и тестов</span></li></ol>
+              </div>
+            </article>
+            <article class="case" data-status="passed" data-suite="Документация" data-text="TC-022 Матрица трассировки требований">
+              <button class="case-head" type="button">
+                <span class="status passed">PASSED</span>
+                <strong>TC-022</strong>
+                <span class="case-title">Матрица трассировки требований</span>
+                <small>Документация · major · 0.5s</small>
+              </button>
+              <div class="case-body">
+                <div class="reqs"><em>FR-10</em></div>
+                <ol><li><b>GET /api/docs/traceability</b><span>Backend возвращает связи требований, экранов и тестов</span></li></ol>
+              </div>
+            </article>
+            <article class="case" data-status="passed" data-suite="Безопасность" data-text="TC-023 Пациент не может открыть чужую карту">
+              <button class="case-head" type="button">
+                <span class="status passed">PASSED</span>
+                <strong>TC-023</strong>
+                <span class="case-title">Пациент не может открыть чужую карту</span>
+                <small>Безопасность · critical · 0.7s</small>
+              </button>
+              <div class="case-body">
+                <div class="reqs"><em>NFR-SEC</em></div>
+                <ol><li><b>GET /api/patients/2/tests с токеном пациента 1</b><span>Backend возвращает 403 Forbidden</span></li></ol>
+              </div>
+            </article>
+            <article class="case" data-status="skipped" data-suite="Ограничения" data-text="TC-024 Проверка реальной интеграции с МИС">
+              <button class="case-head" type="button">
+                <span class="status skipped">SKIPPED</span>
+                <strong>TC-024</strong>
+                <span class="case-title">Проверка реальной интеграции с МИС</span>
+                <small>Ограничения · minor · 0.0s</small>
+              </button>
+              <div class="case-body">
+                <div class="reqs"><em>OUT-OF-SCOPE</em></div>
+                <ol><li><b>Проверить обмен с внешней медицинской системой</b><span>Не выполняется: не входит в учебный объем</span></li></ol>
+              </div>
+            </article></section>
+
+    <section class="panel grid2">
+      <div>
+        <h2>Defects and limitations</h2>
+        <table><thead><tr><th>ID</th><th>Title</th><th>Severity</th><th>Status</th><th>Linked tests</th></tr></thead><tbody>
+        <tr>
+          <td>BUG-001</td>
+          <td>Промышленная криптографическая авторизация не реализована</td>
+          <td><span class="pill">medium</span></td>
+          <td>known limitation</td>
+          <td>TC-001, TC-002, TC-003</td>
+        </tr>
+        <tr>
+          <td>BUG-002</td>
+          <td>Интеграция с реальными медицинскими системами отсутствует</td>
+          <td><span class="pill">low</span></td>
+          <td>out of scope</td>
+          <td>TC-024</td>
+        </tr></tbody></table>
+      </div>
+      <div>
+        <h2>Requirement coverage</h2>
+        <table><thead><tr><th>Requirement</th><th>Tests</th><th>Case IDs</th></tr></thead><tbody><tr><td>FR-01</td><td>4</td><td>TC-001, TC-002, TC-003, TC-004</td></tr><tr><td>FR-02</td><td>3</td><td>TC-005, TC-008, TC-009</td></tr><tr><td>FR-03</td><td>2</td><td>TC-006, TC-007</td></tr><tr><td>FR-04</td><td>2</td><td>TC-007, TC-015</td></tr><tr><td>FR-05</td><td>2</td><td>TC-010, TC-011</td></tr><tr><td>FR-06</td><td>3</td><td>TC-012, TC-013, TC-014</td></tr><tr><td>FR-07</td><td>3</td><td>TC-002, TC-016, TC-017</td></tr><tr><td>FR-08</td><td>1</td><td>TC-018</td></tr><tr><td>FR-09</td><td>3</td><td>TC-003, TC-019, TC-020</td></tr><tr><td>FR-10</td><td>2</td><td>TC-021, TC-022</td></tr><tr><td>NFR-SEC</td><td>1</td><td>TC-023</td></tr></tbody></table>
+      </div>
+    </section>
+  </main>
+  <footer>Generated 2026-05-31 17:35 · local public report for MedCard Online</footer>
+  <script id="report-data" type="application/json">{&quot;run&quot;: {&quot;title&quot;: &quot;MedCard Online Full Regression Run&quot;, &quot;project&quot;: &quot;МедКарта Онлайн&quot;, &quot;author&quot;: &quot;Савошинская М.Н.&quot;, &quot;environment&quot;: &quot;Windows, local frontend, Python backend, SQLite&quot;, &quot;started_at&quot;: &quot;2026-05-31 17:45&quot;, &quot;finished_at&quot;: &quot;2026-05-31 18:04&quot;, &quot;duration&quot;: &quot;19m 12s&quot;, &quot;browser&quot;: &quot;Desktop browser&quot;, &quot;backend&quot;: &quot;http://127.0.0.1:8000/api&quot;, &quot;frontend&quot;: &quot;index.html / локальный сервер&quot;, &quot;version&quot;: &quot;MCO-2026.05&quot;}, &quot;cases&quot;: [{&quot;id&quot;: &quot;TC-001&quot;, &quot;suite&quot;: &quot;Авторизация&quot;, &quot;title&quot;: &quot;Вход пациента&quot;, &quot;status&quot;: &quot;passed&quot;, &quot;severity&quot;: &quot;critical&quot;, &quot;duration&quot;: 1.2, &quot;automation&quot;: &quot;manual&quot;, &quot;requirements&quot;: [&quot;FR-01&quot;], &quot;steps&quot;: [[&quot;Открыть главную страницу&quot;, &quot;Главная страница отображается&quot;], [&quot;Выбрать роль Пациент&quot;, &quot;В форме выбран пациент&quot;], [&quot;Ввести логин, пароль и код&quot;, &quot;Поля заполнены&quot;], [&quot;Нажать Войти&quot;, &quot;Открывается кабинет пациента&quot;]]}, {&quot;id&quot;: &quot;TC-002&quot;, &quot;suite&quot;: &quot;Авторизация&quot;, &quot;title&quot;: &quot;Вход врача&quot;, &quot;status&quot;: &quot;passed&quot;, &quot;severity&quot;: &quot;critical&quot;, &quot;duration&quot;: 1.0, &quot;automation&quot;: &quot;manual&quot;, &quot;requirements&quot;: [&quot;FR-01&quot;, &quot;FR-07&quot;], &quot;steps&quot;: [[&quot;Выбрать роль Врач&quot;, &quot;Форма переключается на врача&quot;], [&quot;Отправить корректные данные&quot;, &quot;Открывается рабочее место врача&quot;]]}, {&quot;id&quot;: &quot;TC-003&quot;, &quot;suite&quot;: &quot;Авторизация&quot;, &quot;title&quot;: &quot;Вход администратора&quot;, &quot;status&quot;: &quot;passed&quot;, &quot;severity&quot;: &quot;critical&quot;, &quot;duration&quot;: 1.1, &quot;automation&quot;: &quot;manual&quot;, &quot;requirements&quot;: [&quot;FR-01&quot;, &quot;FR-09&quot;], &quot;steps&quot;: [[&quot;Войти как администратор&quot;, &quot;Открывается админ-панель&quot;]]}, {&quot;id&quot;: &quot;TC-004&quot;, &quot;suite&quot;: &quot;Авторизация&quot;, &quot;title&quot;: &quot;Ошибка при пустом логине&quot;, &quot;status&quot;: &quot;passed&quot;, &quot;severity&quot;: &quot;major&quot;, &quot;duration&quot;: 0.8, &quot;automation&quot;: &quot;manual&quot;, &quot;requirements&quot;: [&quot;FR-01&quot;], &quot;steps&quot;: [[&quot;Очистить логин и отправить форму&quot;, &quot;Показывается сообщение о необходимости заполнить поля&quot;]]}, {&quot;id&quot;: &quot;TC-005&quot;, &quot;suite&quot;: &quot;Кабинет пациента&quot;, &quot;title&quot;: &quot;Просмотр сводки медицинской карты&quot;, &quot;status&quot;: &quot;passed&quot;, &quot;severity&quot;: &quot;major&quot;, &quot;duration&quot;: 1.3, &quot;automation&quot;: &quot;manual&quot;, &quot;requirements&quot;: [&quot;FR-02&quot;], &quot;steps&quot;: [[&quot;Войти как пациент&quot;, &quot;Видны показатели, записи, приборы и рецепты&quot;]]}, {&quot;id&quot;: &quot;TC-006&quot;, &quot;suite&quot;: &quot;Анализы&quot;, &quot;title&quot;: &quot;Просмотр анализов и графика&quot;, &quot;status&quot;: &quot;passed&quot;, &quot;severity&quot;: &quot;critical&quot;, &quot;duration&quot;: 1.7, &quot;automation&quot;: &quot;manual&quot;, &quot;requirements&quot;: [&quot;FR-03&quot;], &quot;steps&quot;: [[&quot;Открыть Анализы и риски&quot;, &quot;Отображаются метрики, нормы, график и рекомендации&quot;]]}, {&quot;id&quot;: &quot;TC-007&quot;, &quot;suite&quot;: &quot;Анализы&quot;, &quot;title&quot;: &quot;Смена показателя анализа&quot;, &quot;status&quot;: &quot;passed&quot;, &quot;severity&quot;: &quot;major&quot;, &quot;duration&quot;: 1.4, &quot;automation&quot;: &quot;manual&quot;, &quot;requirements&quot;: [&quot;FR-03&quot;, &quot;FR-04&quot;], &quot;steps&quot;: [[&quot;Выбрать HbA1c вместо гемоглобина&quot;, &quot;График и связанные статьи перестраиваются&quot;]]}, {&quot;id&quot;: &quot;TC-008&quot;, &quot;suite&quot;: &quot;Дневник&quot;, &quot;title&quot;: &quot;Добавление записи дневника&quot;, &quot;status&quot;: &quot;passed&quot;, &quot;severity&quot;: &quot;major&quot;, &quot;duration&quot;: 1.5, &quot;automation&quot;: &quot;manual&quot;, &quot;requirements&quot;: [&quot;FR-02&quot;], &quot;steps&quot;: [[&quot;Заполнить тип, значение и комментарий&quot;, &quot;Запись появляется в дневнике пациента&quot;]]}, {&quot;id&quot;: &quot;TC-009&quot;, &quot;suite&quot;: &quot;Приборы&quot;, &quot;title&quot;: &quot;Импорт демонстрационных показаний&quot;, &quot;status&quot;: &quot;passed&quot;, &quot;severity&quot;: &quot;minor&quot;, &quot;duration&quot;: 1.1, &quot;automation&quot;: &quot;manual&quot;, &quot;requirements&quot;: [&quot;FR-02&quot;], &quot;steps&quot;: [[&quot;Нажать Загрузить пример из памяти&quot;, &quot;Добавляются показания глюкометра и тонометра&quot;]]}, {&quot;id&quot;: &quot;TC-010&quot;, &quot;suite&quot;: &quot;Запись&quot;, &quot;title&quot;: &quot;Создание записи на услугу ОМС&quot;, &quot;status&quot;: &quot;passed&quot;, &quot;severity&quot;: &quot;critical&quot;, &quot;duration&quot;: 2.0, &quot;automation&quot;: &quot;manual&quot;, &quot;requirements&quot;: [&quot;FR-05&quot;], &quot;steps&quot;: [[&quot;Выбрать услугу ОМС и свободное время&quot;, &quot;Запись появляется в списке активных посещений&quot;]]}, {&quot;id&quot;: &quot;TC-011&quot;, &quot;suite&quot;: &quot;Запись&quot;, &quot;title&quot;: &quot;Создание платной записи&quot;, &quot;status&quot;: &quot;passed&quot;, &quot;severity&quot;: &quot;major&quot;, &quot;duration&quot;: 1.9, &quot;automation&quot;: &quot;manual&quot;, &quot;requirements&quot;: [&quot;FR-05&quot;], &quot;steps&quot;: [[&quot;Выбрать платную консультацию&quot;, &quot;Запись сохраняется со сведениями об учреждении и цене&quot;]]}, {&quot;id&quot;: &quot;TC-012&quot;, &quot;suite&quot;: &quot;Медицинские документы&quot;, &quot;title&quot;: &quot;Просмотр посещений больниц&quot;, &quot;status&quot;: &quot;passed&quot;, &quot;severity&quot;: &quot;major&quot;, &quot;duration&quot;: 1.0, &quot;automation&quot;: &quot;manual&quot;, &quot;requirements&quot;: [&quot;FR-06&quot;], &quot;steps&quot;: [[&quot;Открыть Посещения больниц&quot;, &quot;Видны учреждение, отделение, причина и результат&quot;]]}, {&quot;id&quot;: &quot;TC-013&quot;, &quot;suite&quot;: &quot;Медицинские документы&quot;, &quot;title&quot;: &quot;Просмотр полного эпикриза&quot;, &quot;status&quot;: &quot;passed&quot;, &quot;severity&quot;: &quot;major&quot;, &quot;duration&quot;: 1.2, &quot;automation&quot;: &quot;manual&quot;, &quot;requirements&quot;: [&quot;FR-06&quot;], &quot;steps&quot;: [[&quot;Открыть Эпикризы и выписки&quot;, &quot;Показываются диагноз, жалобы, исследования, лечение и рекомендации&quot;]]}, {&quot;id&quot;: &quot;TC-014&quot;, &quot;suite&quot;: &quot;Рецепты&quot;, &quot;title&quot;: &quot;Просмотр рецептов и покупок&quot;, &quot;status&quot;: &quot;passed&quot;, &quot;severity&quot;: &quot;major&quot;, &quot;duration&quot;: 1.3, &quot;automation&quot;: &quot;manual&quot;, &quot;requirements&quot;: [&quot;FR-06&quot;], &quot;steps&quot;: [[&quot;Открыть Рецепты и покупки&quot;, &quot;Показываются активные рецепты, действующее вещество и покупки&quot;]]}, {&quot;id&quot;: &quot;TC-015&quot;, &quot;suite&quot;: &quot;Статьи&quot;, &quot;title&quot;: &quot;Фильтрация статей по теме&quot;, &quot;status&quot;: &quot;passed&quot;, &quot;severity&quot;: &quot;minor&quot;, &quot;duration&quot;: 0.9, &quot;automation&quot;: &quot;manual&quot;, &quot;requirements&quot;: [&quot;FR-04&quot;], &quot;steps&quot;: [[&quot;Выбрать тему Сердце&quot;, &quot;В списке остаются статьи по сердцу&quot;]]}, {&quot;id&quot;: &quot;TC-016&quot;, &quot;suite&quot;: &quot;Кабинет врача&quot;, &quot;title&quot;: &quot;Просмотр очереди пациентов&quot;, &quot;status&quot;: &quot;passed&quot;, &quot;severity&quot;: &quot;critical&quot;, &quot;duration&quot;: 1.4, &quot;automation&quot;: &quot;manual&quot;, &quot;requirements&quot;: [&quot;FR-07&quot;], &quot;steps&quot;: [[&quot;Войти врачом и открыть пациентов по дням&quot;, &quot;Видны время, пациент, причина, формат и статус&quot;]]}, {&quot;id&quot;: &quot;TC-017&quot;, &quot;suite&quot;: &quot;Кабинет врача&quot;, &quot;title&quot;: &quot;Создание врачебного назначения&quot;, &quot;status&quot;: &quot;passed&quot;, &quot;severity&quot;: &quot;critical&quot;, &quot;duration&quot;: 0.6, &quot;automation&quot;: &quot;automated&quot;, &quot;requirements&quot;: [&quot;FR-07&quot;], &quot;steps&quot;: [[&quot;POST /api/patients/1/orders&quot;, &quot;Backend возвращает id созданного назначения&quot;]]}, {&quot;id&quot;: &quot;TC-018&quot;, &quot;suite&quot;: &quot;Кабинет врача&quot;, &quot;title&quot;: &quot;Создание запроса на консилиум&quot;, &quot;status&quot;: &quot;passed&quot;, &quot;severity&quot;: &quot;major&quot;, &quot;duration&quot;: 1.2, &quot;automation&quot;: &quot;manual&quot;, &quot;requirements&quot;: [&quot;FR-08&quot;], &quot;steps&quot;: [[&quot;Заполнить специалиста, раздел карты и причину&quot;, &quot;Запрос появляется в списке консилиумов&quot;]]}, {&quot;id&quot;: &quot;TC-019&quot;, &quot;suite&quot;: &quot;Администрирование&quot;, &quot;title&quot;: &quot;Просмотр пользователей и ролей&quot;, &quot;status&quot;: &quot;passed&quot;, &quot;severity&quot;: &quot;critical&quot;, &quot;duration&quot;: 1.0, &quot;automation&quot;: &quot;manual&quot;, &quot;requirements&quot;: [&quot;FR-09&quot;], &quot;steps&quot;: [[&quot;Открыть Пользователи и роли&quot;, &quot;Администратор видит список и фильтры&quot;]]}, {&quot;id&quot;: &quot;TC-020&quot;, &quot;suite&quot;: &quot;Администрирование&quot;, &quot;title&quot;: &quot;Просмотр каталога учреждений и услуг&quot;, &quot;status&quot;: &quot;passed&quot;, &quot;severity&quot;: &quot;major&quot;, &quot;duration&quot;: 1.1, &quot;automation&quot;: &quot;manual&quot;, &quot;requirements&quot;: [&quot;FR-09&quot;], &quot;steps&quot;: [[&quot;Открыть Учреждения и услуги&quot;, &quot;Показываются учреждения, услуги, врачи, цена и слоты&quot;]]}, {&quot;id&quot;: &quot;TC-021&quot;, &quot;suite&quot;: &quot;Документация&quot;, &quot;title&quot;: &quot;Просмотр артефактов проекта&quot;, &quot;status&quot;: &quot;passed&quot;, &quot;severity&quot;: &quot;major&quot;, &quot;duration&quot;: 0.5, &quot;automation&quot;: &quot;automated&quot;, &quot;requirements&quot;: [&quot;FR-10&quot;], &quot;steps&quot;: [[&quot;GET /api/docs/artifacts&quot;, &quot;Backend возвращает список SRS, диаграмм, мокапов и тестов&quot;]]}, {&quot;id&quot;: &quot;TC-022&quot;, &quot;suite&quot;: &quot;Документация&quot;, &quot;title&quot;: &quot;Матрица трассировки требований&quot;, &quot;status&quot;: &quot;passed&quot;, &quot;severity&quot;: &quot;major&quot;, &quot;duration&quot;: 0.5, &quot;automation&quot;: &quot;automated&quot;, &quot;requirements&quot;: [&quot;FR-10&quot;], &quot;steps&quot;: [[&quot;GET /api/docs/traceability&quot;, &quot;Backend возвращает связи требований, экранов и тестов&quot;]]}, {&quot;id&quot;: &quot;TC-023&quot;, &quot;suite&quot;: &quot;Безопасность&quot;, &quot;title&quot;: &quot;Пациент не может открыть чужую карту&quot;, &quot;status&quot;: &quot;passed&quot;, &quot;severity&quot;: &quot;critical&quot;, &quot;duration&quot;: 0.7, &quot;automation&quot;: &quot;automated&quot;, &quot;requirements&quot;: [&quot;NFR-SEC&quot;], &quot;steps&quot;: [[&quot;GET /api/patients/2/tests с токеном пациента 1&quot;, &quot;Backend возвращает 403 Forbidden&quot;]]}, {&quot;id&quot;: &quot;TC-024&quot;, &quot;suite&quot;: &quot;Ограничения&quot;, &quot;title&quot;: &quot;Проверка реальной интеграции с МИС&quot;, &quot;status&quot;: &quot;skipped&quot;, &quot;severity&quot;: &quot;minor&quot;, &quot;duration&quot;: 0.0, &quot;automation&quot;: &quot;manual&quot;, &quot;requirements&quot;: [&quot;OUT-OF-SCOPE&quot;], &quot;steps&quot;: [[&quot;Проверить обмен с внешней медицинской системой&quot;, &quot;Не выполняется: не входит в учебный объем&quot;]]}], &quot;defects&quot;: [{&quot;id&quot;: &quot;BUG-001&quot;, &quot;title&quot;: &quot;Промышленная криптографическая авторизация не реализована&quot;, &quot;severity&quot;: &quot;medium&quot;, &quot;status&quot;: &quot;known limitation&quot;, &quot;linked&quot;: [&quot;TC-001&quot;, &quot;TC-002&quot;, &quot;TC-003&quot;]}, {&quot;id&quot;: &quot;BUG-002&quot;, &quot;title&quot;: &quot;Интеграция с реальными медицинскими системами отсутствует&quot;, &quot;severity&quot;: &quot;low&quot;, &quot;status&quot;: &quot;out of scope&quot;, &quot;linked&quot;: [&quot;TC-024&quot;]}]}</script>
+  <script>
+    const cases = Array.from(document.querySelectorAll('.case'));
+    const search = document.querySelector('#search');
+    const suite = document.querySelector('#suite');
+    const tabs = Array.from(document.querySelectorAll('.tab'));
+    let status = 'all';
+    function applyFilters() {
+      const q = search.value.trim().toLowerCase();
+      for (const item of cases) {
+        const okStatus = status === 'all' || item.dataset.status === status;
+        const okSuite = suite.value === 'all' || item.dataset.suite === suite.value;
+        const okText = !q || item.dataset.text.toLowerCase().includes(q);
+        item.style.display = okStatus && okSuite && okText ? '' : 'none';
+      }
+    }
+    search.addEventListener('input', applyFilters);
+    suite.addEventListener('change', applyFilters);
+    tabs.forEach(btn => btn.addEventListener('click', () => {
+      tabs.forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      status = btn.dataset.status;
+      applyFilters();
+    }));
+    document.querySelectorAll('.case-head').forEach(btn => btn.addEventListener('click', () => {
+      btn.closest('.case').classList.toggle('open');
+    }));
+    cases.slice(0, 3).forEach(c => c.classList.add('open'));
+  </script>
+</body>
+</html>

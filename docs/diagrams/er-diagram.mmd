@@ -1,0 +1,14 @@
+%%{init: {"theme": "base", "flowchart": {"curve": "linear"}, "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#000000", "primaryBorderColor": "#000000", "lineColor": "#000000", "secondaryColor": "#ffffff", "tertiaryColor": "#ffffff", "fontFamily": "Arial"}}}%%
+erDiagram
+    USERS ||--o| PATIENTS : has
+    USERS ||--o| DOCTORS : has
+    PATIENTS ||--o{ LAB_TESTS : has
+    PATIENTS ||--o{ APPOINTMENTS : books
+    PATIENTS ||--o{ HOSPITAL_VISITS : has
+    PATIENTS ||--o{ EPICRISES : has
+    PATIENTS ||--o{ PRESCRIPTIONS : has
+    DOCTORS ||--o{ EPICRISES : creates
+    DOCTORS ||--o{ PRESCRIPTIONS : creates
+    MEDICAL_INSTITUTIONS ||--o{ MEDICAL_SERVICES : offers
+    MEDICAL_SERVICES ||--o{ APPOINTMENT_SLOTS : has
+    APPOINTMENT_SLOTS ||--o| APPOINTMENTS : reserved

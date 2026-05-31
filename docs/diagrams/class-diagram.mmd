@@ -1,0 +1,52 @@
+%%{init: {"theme": "base", "flowchart": {"curve": "linear"}, "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#000000", "primaryBorderColor": "#000000", "lineColor": "#000000", "secondaryColor": "#ffffff", "tertiaryColor": "#ffffff", "fontFamily": "Arial"}}}%%
+classDiagram
+    class User {
+        +int id
+        +string fullName
+        +string email
+        +string role
+    }
+    class Patient {
+        +string policyNumber
+        +date birthDate
+        +bookAppointment()
+    }
+    class Doctor {
+        +string specialty
+        +string licenseNumber
+        +createEpicrisis()
+    }
+    class MedicalInstitution {
+        +string name
+        +string type
+        +string address
+    }
+    class MedicalService {
+        +string title
+        +string paymentType
+        +number price
+    }
+    class Appointment {
+        +datetime startsAt
+        +string status
+    }
+    class LabTest {
+        +string testName
+        +number resultValue
+        +string unit
+        +isNormal()
+    }
+    class Epicrisis {
+        +string diagnosis
+        +string complaints
+        +string treatment
+        +string recommendations
+    }
+    User <|-- Patient
+    User <|-- Doctor
+    Patient "1" --> "*" LabTest
+    Patient "1" --> "*" Appointment
+    Patient "1" --> "*" Epicrisis
+    Doctor "1" --> "*" Epicrisis
+    MedicalInstitution "1" --> "*" MedicalService
+    MedicalService "1" --> "*" Appointment

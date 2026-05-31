@@ -1,0 +1,11 @@
+%%{init: {"theme": "base", "flowchart": {"curve": "linear"}, "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#000000", "primaryBorderColor": "#000000", "lineColor": "#000000", "secondaryColor": "#ffffff", "tertiaryColor": "#ffffff", "fontFamily": "Arial"}}}%%
+stateDiagram-v2
+  [*] --> Created: врач создаёт рецепт
+  Created --> Active: рецепт подтверждён
+  Active --> Purchased: пациент покупает препарат
+  Purchased --> Reviewed: врач проверяет покупку и дженерик
+  Active --> Expired: истёк срок действия
+  Reviewed --> Completed: курс завершён
+  Expired --> Archived: рецепт перенесён в историю
+  Completed --> Archived
+  Archived --> [*]

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="1000" viewBox="0 0 1150 1000">
+  <defs><style>.bg{fill:#ffffff}.node{fill:#fff;stroke:#000000;stroke-width:2;rx:10}.decision{fill:#fff;stroke:#000000;stroke-width:2}.term{fill:#ffffff;stroke:#000000;stroke-width:2}.text{font-family:Arial,sans-serif;fill:#000000}.white{fill:#000000}.title{font-size:32px;font-weight:700}.label{font-size:16px}.line{stroke:#000000;stroke-width:2;fill:none}</style><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#000000"/></marker></defs>
+  <rect class="bg" width="1150" height="1000"/>
+  <text x="50" y="62" class="text title">Алгоритм онлайн-записи</text>
+  <ellipse cx="575" cy="115" rx="76" ry="34" class="term"/><text x="550" y="121" class="white label">Начало</text>
+  <rect x="415" y="180" width="320" height="58" class="node"/><text x="495" y="216" class="text label">Открыть запись</text>
+  <rect x="415" y="280" width="320" height="58" class="node"/><text x="480" y="316" class="text label">Загрузить услуги</text>
+  <rect x="415" y="380" width="320" height="58" class="node"/><text x="500" y="416" class="text label">Выбрать услугу</text>
+  <rect x="415" y="480" width="320" height="58" class="node"/><text x="470" y="516" class="text label">Загрузить свободные слоты</text>
+  <rect x="415" y="580" width="320" height="58" class="node"/><text x="480" y="616" class="text label">Выбрать дату и время</text>
+  <polygon points="575,690 715,760 575,830 435,760" class="decision"/><text x="520" y="765" class="text label">Услуга платная?</text>
+  <rect x="105" y="735" width="260" height="58" class="node"/><text x="150" y="771" class="text label">Подтвердить ОМС</text>
+  <rect x="785" y="705" width="260" height="58" class="node"/><text x="835" y="741" class="text label">Показать стоимость</text>
+  <rect x="785" y="805" width="260" height="58" class="node"/><text x="825" y="841" class="text label">Подтвердить оплату</text>
+  <rect x="415" y="890" width="320" height="58" class="node"/><text x="493" y="926" class="text label">Сохранить запись</text>
+  <path class="line" marker-end="url(#arrow)" d="M575 149 L575 180"/><path class="line" marker-end="url(#arrow)" d="M575 238 L575 280"/><path class="line" marker-end="url(#arrow)" d="M575 338 L575 380"/><path class="line" marker-end="url(#arrow)" d="M575 438 L575 480"/><path class="line" marker-end="url(#arrow)" d="M575 538 L575 580"/><path class="line" marker-end="url(#arrow)" d="M575 638 L575 690"/>
+  <path class="line" marker-end="url(#arrow)" d="M435 760 L365 765"/><text x="390" y="746" class="text label">нет</text>
+  <path class="line" marker-end="url(#arrow)" d="M715 760 L785 735"/><text x="742" y="735" class="text label">да</text>
+  <path class="line" marker-end="url(#arrow)" d="M915 763 L915 805"/>
+  <path class="line" marker-end="url(#arrow)" d="M235 793 L415 920"/><path class="line" marker-end="url(#arrow)" d="M785 834 L735 920"/>
+</svg>

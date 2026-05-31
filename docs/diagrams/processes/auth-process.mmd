@@ -1,0 +1,13 @@
+%%{init: {"theme": "base", "flowchart": {"curve": "linear"}, "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#000000", "primaryBorderColor": "#000000", "lineColor": "#000000", "secondaryColor": "#ffffff", "tertiaryColor": "#ffffff", "fontFamily": "Arial"}}}%%
+flowchart TD
+    Start(["Начало"]) --> OpenSite["Открыть сайт"]
+    OpenSite --> ChooseRole["Выбрать роль: пациент или врач"]
+    ChooseRole --> FillForm["Ввести логин, пароль и код"]
+    FillForm --> ValidateEmpty{"Все поля заполнены?"}
+    ValidateEmpty -->|Нет| ShowError["Показать ошибку"]
+    ShowError --> FillForm
+    ValidateEmpty -->|Да| CheckRole{"Роль пользователя"}
+    CheckRole -->|Пациент| PatientCabinet["Открыть кабинет пациента"]
+    CheckRole -->|Врач| DoctorCabinet["Открыть кабинет врача"]
+    PatientCabinet --> End(["Конец"])
+    DoctorCabinet --> End

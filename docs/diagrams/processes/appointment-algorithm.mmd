@@ -1,0 +1,15 @@
+%%{init: {"theme": "base", "flowchart": {"curve": "linear"}, "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#000000", "primaryBorderColor": "#000000", "lineColor": "#000000", "secondaryColor": "#ffffff", "tertiaryColor": "#ffffff", "fontFamily": "Arial"}}}%%
+flowchart TD
+    Start(["Начало"]) --> OpenBooking["Открыть раздел записи"]
+    OpenBooking --> LoadServices["Загрузить список услуг"]
+    LoadServices --> SelectService["Выбрать услугу"]
+    SelectService --> LoadSlots["Загрузить свободные слоты"]
+    LoadSlots --> SelectSlot["Выбрать дату и время"]
+    SelectSlot --> CheckPayment{"Услуга платная?"}
+    CheckPayment -->|Нет| ConfirmOms["Подтвердить запись по ОМС"]
+    CheckPayment -->|Да| ShowPrice["Показать стоимость"]
+    ShowPrice --> ConfirmPaid["Подтвердить платную запись"]
+    ConfirmOms --> SaveAppointment["Сохранить запись"]
+    ConfirmPaid --> SaveAppointment
+    SaveAppointment --> UpdateList["Обновить список записей"]
+    UpdateList --> End(["Конец"])

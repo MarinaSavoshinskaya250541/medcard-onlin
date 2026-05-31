@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="900" viewBox="0 0 1050 900">
+  <defs>
+    <style>.bg{fill:#ffffff}.node{fill:#fff;stroke:#000000;stroke-width:2;rx:10}.decision{fill:#fff;stroke:#000000;stroke-width:2}.term{fill:#ffffff;stroke:#000000;stroke-width:2}.text{font-family:Arial,sans-serif;fill:#000000}.white{fill:#000000}.title{font-size:32px;font-weight:700}.label{font-size:16px}.line{stroke:#000000;stroke-width:2;fill:none}</style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#000000"/></marker>
+  </defs>
+  <rect class="bg" width="1050" height="900"/>
+  <text x="50" y="62" class="text title">Процесс авторизации</text>
+  <ellipse cx="525" cy="120" rx="76" ry="34" class="term"/><text x="500" y="126" class="white label">Начало</text>
+  <rect x="380" y="190" width="290" height="58" class="node"/><text x="457" y="226" class="text label">Открыть сайт</text>
+  <rect x="380" y="300" width="290" height="58" class="node"/><text x="410" y="336" class="text label">Выбрать роль пользователя</text>
+  <rect x="380" y="410" width="290" height="58" class="node"/><text x="415" y="446" class="text label">Ввести логин, пароль, код</text>
+  <polygon points="525,525 665,595 525,665 385,595" class="decision"/><text x="470" y="600" class="text label">Поля заполнены?</text>
+  <rect x="95" y="565" width="230" height="58" class="node"/><text x="145" y="601" class="text label">Показать ошибку</text>
+  <polygon points="525,705 650,765 525,825 400,765" class="decision"/><text x="475" y="770" class="text label">Какая роль?</text>
+  <rect x="720" y="705" width="240" height="58" class="node"/><text x="762" y="741" class="text label">Кабинет пациента</text>
+  <rect x="720" y="800" width="240" height="58" class="node"/><text x="780" y="836" class="text label">Кабинет врача</text>
+  <path class="line" marker-end="url(#arrow)" d="M525 154 L525 190"/><path class="line" marker-end="url(#arrow)" d="M525 248 L525 300"/><path class="line" marker-end="url(#arrow)" d="M525 358 L525 410"/><path class="line" marker-end="url(#arrow)" d="M525 468 L525 525"/>
+  <path class="line" marker-end="url(#arrow)" d="M385 595 L325 595"/><text x="345" y="580" class="text label">нет</text>
+  <path class="line" marker-end="url(#arrow)" d="M210 565 L380 440"/>
+  <path class="line" marker-end="url(#arrow)" d="M525 665 L525 705"/><text x="540" y="690" class="text label">да</text>
+  <path class="line" marker-end="url(#arrow)" d="M650 765 L720 734"/><text x="670" y="735" class="text label">пациент</text>
+  <path class="line" marker-end="url(#arrow)" d="M650 775 L720 830"/><text x="666" y="820" class="text label">врач</text>
+</svg>

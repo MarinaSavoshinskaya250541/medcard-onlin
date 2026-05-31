@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="980" viewBox="0 0 1500 980">
+  <defs><style>.bg{fill:#ffffff}.cls{fill:#fff;stroke:#000000;stroke-width:2;rx:10}.head{fill:#ffffff}.text{font-family:Arial,sans-serif;fill:#000000}.title{font-size:34px;font-weight:700}.name{font-size:18px;font-weight:700}.field{font-size:14px}.line{stroke:#000000;stroke-width:2;fill:none}.arrow{fill:none;stroke:#000000;stroke-width:2}</style><marker id="tri" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M11 5 L1 1 L1 9 Z" fill="#000000" stroke="#000000"/></marker></defs>
+  <rect class="bg" width="1500" height="980"/><text x="60" y="70" class="text title">Диаграмма классов</text>
+  <g class="text">
+    <g transform="translate(620 110)"><rect class="cls" width="260" height="140"/><rect class="head" width="260" height="40" rx="10"/><text x="105" y="26" class="name">User</text><text x="18" y="70" class="field">+ id</text><text x="18" y="94" class="field">+ fullName</text><text x="18" y="118" class="field">+ role</text></g>
+    <g transform="translate(300 310)"><rect class="cls" width="270" height="150"/><rect class="head" width="270" height="40" rx="10"/><text x="98" y="26" class="name">Patient</text><text x="18" y="72" class="field">+ policyNumber</text><text x="18" y="96" class="field">+ birthDate</text><text x="18" y="120" class="field">+ bookAppointment()</text></g>
+    <g transform="translate(930 310)"><rect class="cls" width="270" height="150"/><rect class="head" width="270" height="40" rx="10"/><text x="105" y="26" class="name">Doctor</text><text x="18" y="72" class="field">+ specialty</text><text x="18" y="96" class="field">+ licenseNumber</text><text x="18" y="120" class="field">+ createEpicrisis()</text></g>
+    <g transform="translate(80 570)"><rect class="cls" width="250" height="135"/><rect class="head" width="250" height="40" rx="10"/><text x="88" y="26" class="name">LabTest</text><text x="18" y="72" class="field">+ testName</text><text x="18" y="96" class="field">+ resultValue</text><text x="18" y="120" class="field">+ isNormal()</text></g>
+    <g transform="translate(380 570)"><rect class="cls" width="260" height="135"/><rect class="head" width="260" height="40" rx="10"/><text x="76" y="26" class="name">Appointment</text><text x="18" y="72" class="field">+ startsAt</text><text x="18" y="96" class="field">+ status</text></g>
+    <g transform="translate(700 570)"><rect class="cls" width="260" height="160"/><rect class="head" width="260" height="40" rx="10"/><text x="86" y="26" class="name">Epicrisis</text><text x="18" y="72" class="field">+ diagnosis</text><text x="18" y="96" class="field">+ complaints</text><text x="18" y="120" class="field">+ treatment</text><text x="18" y="144" class="field">+ recommendations</text></g>
+    <g transform="translate(1030 570)"><rect class="cls" width="280" height="135"/><rect class="head" width="280" height="40" rx="10"/><text x="68" y="26" class="name">MedicalService</text><text x="18" y="72" class="field">+ title</text><text x="18" y="96" class="field">+ paymentType</text><text x="18" y="120" class="field">+ price</text></g>
+    <g transform="translate(1030 780)"><rect class="cls" width="280" height="120"/><rect class="head" width="280" height="40" rx="10"/><text x="45" y="26" class="name">MedicalInstitution</text><text x="18" y="72" class="field">+ name</text><text x="18" y="96" class="field">+ address</text></g>
+  </g>
+  <path class="line" marker-end="url(#tri)" d="M435 310 L650 250"/><path class="line" marker-end="url(#tri)" d="M1065 310 L850 250"/>
+  <path class="line" d="M435 460 L205 570"/><text x="235" y="535" class="text field">1..*</text>
+  <path class="line" d="M435 460 L510 570"/><text x="520" y="535" class="text field">1..*</text>
+  <path class="line" d="M570 405 L820 570"/><text x="720" y="515" class="text field">1..*</text>
+  <path class="line" d="M1065 460 L850 570"/><text x="950" y="525" class="text field">creates</text>
+  <path class="line" d="M640 638 L1030 638"/><text x="820" y="626" class="text field">uses</text>
+  <path class="line" d="M1170 780 L1170 705"/><text x="1185" y="750" class="text field">offers</text>
+</svg>

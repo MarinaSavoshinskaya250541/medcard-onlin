@@ -1,0 +1,11 @@
+%%{init: {"theme": "base", "flowchart": {"curve": "linear"}, "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#000000", "primaryBorderColor": "#000000", "lineColor": "#000000", "secondaryColor": "#ffffff", "tertiaryColor": "#ffffff", "fontFamily": "Arial"}}}%%
+flowchart TB
+    Browser["Браузер пользователя"]
+    Web["Веб-сервер HTML CSS JS"]
+    App["Сервер приложения"]
+    DB["PostgreSQL или SQLite"]
+    Storage["Хранилище PDF"]
+    Browser -->|HTTPS| Web
+    Web -->|API| App
+    App -->|SQL| DB
+    App -->|Файлы| Storage

@@ -1,0 +1,8 @@
+%%{init: {"theme": "base", "flowchart": {"curve": "linear"}, "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#000000", "primaryBorderColor": "#000000", "lineColor": "#000000", "secondaryColor": "#ffffff", "tertiaryColor": "#ffffff", "fontFamily": "Arial"}}}%%
+flowchart LR
+  SRS["Лабораторная №2: SRS"] --> UML["Лабораторные №3-4: UML и ERD"]
+  UML --> Mockups["Мокапы экранов"]
+  Mockups --> App["Лабораторная №5: реализация HTML/CSS/JS"]
+  App --> Tests["Лабораторная №6: тест-план и результаты"]
+  Tests --> Matrix["Матрица трассировки"]
+  Matrix --> Ready["Критерии готовности проекта"]

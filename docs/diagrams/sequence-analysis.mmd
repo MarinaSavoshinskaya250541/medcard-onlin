@@ -1,0 +1,19 @@
+%%{init: {"theme": "base", "flowchart": {"curve": "linear"}, "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#000000", "primaryBorderColor": "#000000", "lineColor": "#000000", "secondaryColor": "#ffffff", "tertiaryColor": "#ffffff", "fontFamily": "Arial"}}}%%
+sequenceDiagram
+    actor Patient as Пациент
+    participant UI as Веб-интерфейс
+    participant Auth as Авторизация
+    participant DB as База данных
+    participant Chart as Модуль графиков
+    participant Articles as Модуль статей
+    Patient->>UI: Вводит логин, пароль и код
+    UI->>Auth: Проверить данные
+    Auth->>DB: Получить пользователя
+    DB-->>Auth: Профиль пациента
+    Auth-->>UI: Доступ разрешён
+    Patient->>UI: Открывает анализы
+    UI->>DB: Запросить показатели
+    DB-->>UI: Данные анализов
+    UI->>Chart: Построить график
+    UI->>Articles: Подобрать статьи
+    UI-->>Patient: Показать график и статьи

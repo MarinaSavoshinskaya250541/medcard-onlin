@@ -1,0 +1,13 @@
+%%{init: {"theme": "base", "flowchart": {"curve": "linear"}, "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#000000", "primaryBorderColor": "#000000", "lineColor": "#000000", "secondaryColor": "#ffffff", "tertiaryColor": "#ffffff", "fontFamily": "Arial"}}}%%
+flowchart TD
+    Start(["Начало"]) --> SelectMetric["Пациент выбирает показатель"]
+    SelectMetric --> LoadValues["Загрузить значения анализа"]
+    LoadValues --> DrawChart["Построить график"]
+    DrawChart --> Compare["Сравнить последнее значение с референсом"]
+    Compare --> Normal{"Показатель в норме?"}
+    Normal -->|Да| ShowNormal["Показать статус: в референсе"]
+    Normal -->|Нет| ShowWarning["Показать предупреждение"]
+    ShowNormal --> FindArticles["Подобрать статьи по тегам"]
+    ShowWarning --> FindArticles
+    FindArticles --> RenderArticles["Показать статьи пациенту"]
+    RenderArticles --> End(["Конец"])

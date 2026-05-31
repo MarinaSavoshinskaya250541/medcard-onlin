@@ -1,0 +1,16 @@
+%%{init: {"theme": "base", "flowchart": {"curve": "linear"}, "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#000000", "primaryBorderColor": "#000000", "lineColor": "#000000", "secondaryColor": "#ffffff", "tertiaryColor": "#ffffff", "fontFamily": "Arial"}}}%%
+stateDiagram-v2
+    [*] --> Guest
+    Guest --> LoginForm
+    LoginForm --> PatientCabinet: Вход пациента
+    LoginForm --> DoctorCabinet: Вход врача
+    LoginForm --> LoginError: Ошибка
+    LoginError --> LoginForm
+    PatientCabinet --> TestsView
+    PatientCabinet --> BookingView
+    PatientCabinet --> VisitsView
+    PatientCabinet --> EpicrisisView
+    PatientCabinet --> RecipesView
+    DoctorCabinet --> PatientCard
+    PatientCabinet --> Guest: Выход
+    DoctorCabinet --> Guest: Выход

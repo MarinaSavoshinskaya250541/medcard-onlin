@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="850" viewBox="0 0 1300 850">
+  <defs><style>.bg{fill:#ffffff}.cmp{fill:#fff;stroke:#000000;stroke-width:2;rx:10}.store{fill:#ffffff;stroke:#000000;stroke-width:2;rx:10}.text{font-family:Arial,sans-serif;fill:#000000}.title{font-size:34px;font-weight:700}.label{font-size:16px}.line{stroke:#000000;stroke-width:2;fill:none}</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#000000"/></marker></defs>
+  <rect class="bg" width="1300" height="850"/><text x="60" y="70" class="text title">Диаграмма компонентов</text>
+  <rect class="cmp" x="90" y="160" width="220" height="80"/><text x="145" y="207" class="text label">Веб-интерфейс</text>
+  <rect class="cmp" x="410" y="100" width="230" height="70"/><text x="460" y="142" class="text label">Авторизация</text>
+  <rect class="cmp" x="410" y="210" width="230" height="70"/><text x="455" y="252" class="text label">Модуль пациента</text>
+  <rect class="cmp" x="410" y="320" width="230" height="70"/><text x="465" y="362" class="text label">Модуль врача</text>
+  <rect class="cmp" x="760" y="120" width="230" height="70"/><text x="820" y="162" class="text label">Онлайн-запись</text>
+  <rect class="cmp" x="760" y="230" width="230" height="70"/><text x="815" y="272" class="text label">Графики</text>
+  <rect class="cmp" x="760" y="340" width="230" height="70"/><text x="815" y="382" class="text label">Документы</text>
+  <rect class="cmp" x="760" y="450" width="230" height="70"/><text x="835" y="492" class="text label">Статьи</text>
+  <rect class="store" x="1070" y="210" width="180" height="80"/><text x="1110" y="257" class="text label">База данных</text>
+  <rect class="store" x="1070" y="350" width="180" height="80"/><text x="1100" y="397" class="text label">PDF-файлы</text>
+  <path class="line" marker-end="url(#arr)" d="M310 200 L410 135"/><path class="line" marker-end="url(#arr)" d="M310 205 L410 245"/><path class="line" marker-end="url(#arr)" d="M310 220 L410 355"/>
+  <path class="line" marker-end="url(#arr)" d="M640 245 L760 155"/><path class="line" marker-end="url(#arr)" d="M640 250 L760 265"/><path class="line" marker-end="url(#arr)" d="M640 355 L760 375"/><path class="line" marker-end="url(#arr)" d="M640 245 L760 485"/>
+  <path class="line" marker-end="url(#arr)" d="M990 155 L1070 240"/><path class="line" marker-end="url(#arr)" d="M990 265 L1070 250"/><path class="line" marker-end="url(#arr)" d="M990 375 L1070 265"/><path class="line" marker-end="url(#arr)" d="M990 485 L1070 280"/><path class="line" marker-end="url(#arr)" d="M990 390 L1070 390"/>
+</svg>

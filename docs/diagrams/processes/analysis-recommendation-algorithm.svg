@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="980" viewBox="0 0 1200 980">
+  <defs><style>.bg{fill:#ffffff}.node{fill:#fff;stroke:#000000;stroke-width:2;rx:10}.decision{fill:#fff;stroke:#000000;stroke-width:2}.term{fill:#ffffff;stroke:#000000;stroke-width:2}.text{font-family:Arial,sans-serif;fill:#000000}.white{fill:#000000}.title{font-size:32px;font-weight:700}.label{font-size:16px}.line{stroke:#000000;stroke-width:2;fill:none}</style><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#000000"/></marker></defs>
+  <rect class="bg" width="1200" height="980"/><text x="50" y="62" class="text title">Алгоритм графика анализов и рекомендаций</text>
+  <ellipse cx="600" cy="115" rx="76" ry="34" class="term"/><text x="575" y="121" class="white label">Начало</text>
+  <rect x="430" y="180" width="340" height="58" class="node"/><text x="490" y="216" class="text label">Выбрать показатель анализа</text>
+  <rect x="430" y="280" width="340" height="58" class="node"/><text x="505" y="316" class="text label">Загрузить значения</text>
+  <rect x="430" y="380" width="340" height="58" class="node"/><text x="510" y="416" class="text label">Построить график</text>
+  <rect x="430" y="480" width="340" height="58" class="node"/><text x="465" y="516" class="text label">Сравнить с референсом</text>
+  <polygon points="600,590 750,660 600,730 450,660" class="decision"/><text x="540" y="665" class="text label">Показатель в норме?</text>
+  <rect x="120" y="760" width="300" height="58" class="node"/><text x="175" y="796" class="text label">Показать предупреждение</text>
+  <rect x="780" y="760" width="300" height="58" class="node"/><text x="840" y="796" class="text label">Показать статус нормы</text>
+  <rect x="430" y="870" width="340" height="58" class="node"/><text x="500" y="906" class="text label">Подобрать статьи</text>
+  <path class="line" marker-end="url(#arrow)" d="M600 149 L600 180"/><path class="line" marker-end="url(#arrow)" d="M600 238 L600 280"/><path class="line" marker-end="url(#arrow)" d="M600 338 L600 380"/><path class="line" marker-end="url(#arrow)" d="M600 438 L600 480"/><path class="line" marker-end="url(#arrow)" d="M600 538 L600 590"/>
+  <path class="line" marker-end="url(#arrow)" d="M450 660 L270 760"/><text x="360" y="700" class="text label">нет</text>
+  <path class="line" marker-end="url(#arrow)" d="M750 660 L930 760"/><text x="815" y="700" class="text label">да</text>
+  <path class="line" marker-end="url(#arrow)" d="M270 818 L430 900"/><path class="line" marker-end="url(#arrow)" d="M930 818 L770 900"/>
+</svg>
